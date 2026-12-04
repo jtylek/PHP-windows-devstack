@@ -21,7 +21,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Build verified Apache runtime
         shell: pwsh
@@ -29,7 +29,7 @@ jobs:
         run: ./scripts/build-apache.ps1 -WorkDirectoryRoot C:\dsb
 
       - name: Upload Apache runtime
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: apache-httpd-2.4.69-win64-vs17
           path: |
