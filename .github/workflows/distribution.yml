@@ -101,6 +101,7 @@ jobs:
             'DevStack.ControlPanel.exe',
             'runtime/apache/bin/httpd.exe',
             'runtime/php/php.exe',
+            'runtime/php/ext/php_soap.dll',
             'runtime/mariadb/bin/mariadbd.exe',
             'runtime/mailpit/mailpit.exe',
             'runtime/mailpit/LICENSE',
@@ -128,6 +129,7 @@ jobs:
           $probe = Join-Path $env:RUNNER_TEMP 'php-ca-probe.php'
           @'
           <?php
+          echo 'soap=', extension_loaded('soap') && class_exists('SoapClient') ? 'ok' : 'failed', PHP_EOL;
           $curl = curl_init('https://curl.se/');
           curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
           curl_setopt($curl, CURLOPT_TIMEOUT, 20);
@@ -137,6 +139,7 @@ jobs:
           echo 'openssl=', $stream === false ? 'failed' : 'ok', PHP_EOL;
           '@ | Set-Content -LiteralPath $probe -Encoding ascii
           $probeOutput = (& "$testRoot\runtime\php\php.exe" -c "$testRoot\runtime\config\generated\php.ini" $probe 2>&1 | Out-String)
+          if ($probeOutput -notmatch 'soap=ok') { throw "PHP CLI SOAP extension is not loaded. Output: $probeOutput" }
           if ($LASTEXITCODE -ne 0 -or $probeOutput -notmatch 'curl=0' -or $probeOutput -notmatch 'openssl=ok') {
             $probeOutput
             throw 'PHP CLI could not validate HTTPS with the bundled CA certificate file.'
@@ -161,6 +164,9 @@ jobs:
                 if ($httpd.HasExited) { throw "Apache exited before the PHP HTTPS probe completed. $($_.Exception.Message)" }
                 Start-Sleep -Seconds 1
               }
+            }
+            if ($null -eq $response -or $response.Content -notmatch 'soap=ok') {
+              throw "PHP served by Apache did not load SOAP. Response: $($response.Content)"
             }
             if ($null -eq $response -or $response.Content -notmatch 'curl=0' -or $response.Content -notmatch 'openssl=ok') {
               throw "PHP served by Apache could not validate HTTPS with the bundled CA file. Response: $($response.Content)"

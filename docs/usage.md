@@ -27,6 +27,9 @@ can be changed to common ports such as `80` and `3306`. DevStack checks that a
 new port is available before saving it, and the services must be stopped before
 changing ports. PHP setting changes are stored under `data/config` and only
 require restarting Apache; MariaDB is not restarted.
+SOAP is enabled by default when its bundled DLL is available for both Apache
+and the bundled PHP PowerShell terminal. It can be changed in **PHP extensions**;
+restart Apache and reopen the terminal after changing the setting.
 
 ## LAN access
 

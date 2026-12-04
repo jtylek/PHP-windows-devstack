@@ -81,6 +81,11 @@ try
     Directory.CreateDirectory(Path.Combine(paths.PhpRoot, "ext"));
     File.WriteAllText(Path.Combine(paths.PhpRoot, "ext", "php_pdo_sqlite.dll"), string.Empty);
     File.WriteAllText(Path.Combine(paths.PhpRoot, "ext", "php_sqlite3.dll"), string.Empty);
+    var phpConfiguration = new PhpConfigurationManager(paths);
+    Check(!phpConfiguration.GetExtensionStates().Single(state => state.Name == "soap").Available,
+        "SOAP must be unavailable without its DLL.");
+    Check(!phpConfiguration.RenderExtensions().Contains("extension=soap"), "Missing SOAP must not be loaded.");
+    File.WriteAllText(Path.Combine(paths.PhpRoot, "ext", "php_soap.dll"), string.Empty);
     new ConfigurationGenerator(paths, new StackOptions(8088, 3311)).Generate();
     var generatedApache = File.ReadAllText(Path.Combine(paths.GeneratedConfigRoot, "httpd.conf"));
     Check(generatedApache.Contains("Listen 8088"), "Apache must listen on all interfaces for LAN clients.");
@@ -105,6 +110,14 @@ try
     Check(phpIni.Split("curl.cainfo=", StringSplitOptions.None).Length == 2, "Generated PHP ini must contain one curl.cainfo setting.");
     Check(phpIni.Split("openssl.cafile=", StringSplitOptions.None).Length == 2, "Generated PHP ini must contain one openssl.cafile setting.");
     Check(phpIni.Contains("extension=pdo_sqlite") && phpIni.Contains("extension=sqlite3"), "SQLite extensions should be enabled when their DLLs are available.");
+    Check(phpIni.Split('\n').Any(line => line.Trim() == "extension=soap"), "SOAP must be enabled in the shared PHP ini by default.");
+    var soap = phpConfiguration.GetExtensionStates().Single(state => state.Name == "soap");
+    Check(soap.Enabled && soap.Available, "SOAP must be available and enabled by default.");
+    phpConfiguration.SaveExtensionStates([soap with { Enabled = false }]);
+    new ConfigurationGenerator(paths, new StackOptions(8088, 3311)).GeneratePhpConfiguration();
+    Check(!File.ReadAllText(phpIniPath).Split('\n').Any(line => line.Trim() == "extension=soap"),
+        "A user-disabled SOAP extension must remain disabled.");
+    phpConfiguration.SaveExtensionStates([soap]);
 
     var defaultTemplate = File.ReadAllText(phpTemplatePath);
     File.AppendAllText(phpTemplatePath, Environment.NewLine + "curl.cainfo=\"C:/custom CA/cacert.pem\""
