@@ -27,15 +27,15 @@
     {
       "name": "php",
       "displayName": "PHP",
-      "version": "8.5.12",
+      "version": "8.5.14",
       "platform": "windows",
       "architecture": "x64",
       "variant": "thread-safe",
       "enabled": true,
       "archiveType": "zip",
       "sourcePage": "https://www.php.net/downloads.php?os=windows&version=8.5",
-      "archiveUrl": "https://downloads.php.net/~windows/releases/archives/php-8.5.12-Win32-vs17-x64.zip",
-      "sha256": "660f3ff6ccbdf60f9607ef54bdba85ee22a58d61fd3633b38a93d57fb7c3d184",
+      "archiveUrl": "https://downloads.php.net/~windows/releases/archives/php-8.5.14-Win32-vs17-x64.zip",
+      "sha256": "4240f63b893efe5c1096a943ad15f2086423e6a72337d8087d33255b8fcc00c3",
       "targetDirectory": "php",
       "stripTopDirectory": false,
       "requiredFiles": [

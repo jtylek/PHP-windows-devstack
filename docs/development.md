@@ -24,8 +24,8 @@
 | HTTP access | Local: `http://127.0.0.1:80`; LAN: `http://<PC-LAN-IP>:80` |
 | Database endpoint | `127.0.0.1:3306` (local only) |
 
-PHP Windows DevStack bundles PHP 8.5.12 Thread Safe x64, which fixes the critical
-security vulnerabilities CVE-2026-109618 and CVE-2026-109619. The official Windows
+PHP Windows DevStack bundles PHP 8.5.14 Thread Safe x64, a security release.
+The official Windows
 archive URL and its SHA-256 checksum are pinned in `runtime/manifest/components.json`;
 the installer verifies the checksum before extracting PHP.
 
@@ -63,7 +63,7 @@ To validate the expected repository and package layout:
 
 ## Developer installation
 
-The manifest pins Apache 2.4.69, PHP 8.5.12 Thread Safe x64, MariaDB 11.8.9
+The manifest pins Apache 2.4.69, PHP 8.5.14 Thread Safe x64, MariaDB 11.8.9
 LTS and Mailpit for Windows. To download, verify and extract all packages:
 
 ```powershell
