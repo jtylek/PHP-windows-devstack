@@ -1,7 +1,8 @@
 # PHP Windows DevStack
 
 A native, portable Windows development environment for PHP applications. It combines
-**Apache HTTP Server**, **PHP 8.5**, **MariaDB**, **phpMyAdmin** and
+**Apache HTTP Server**, the latest PHP 8.5 build, **PHP 8.5.14 Thread Safe x64**
+(`php-8.5.14-Win32-vs17-x64.zip`), **MariaDB**, **phpMyAdmin** and
 **[Mailpit](https://github.com/axllent/mailpit)** (local mail capture with a web inbox)
 behind a small desktop control panel. No Docker required.
 
